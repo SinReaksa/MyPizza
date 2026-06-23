@@ -1,20 +1,17 @@
 # Use the official PHP image with Apache
 FROM php:7.4-apache
 
-# Install PDO and MySQL PDO extensions
-RUN docker-php-ext-install pdo pdo_mysql
+# Install required PHP extensions
+RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Enable mod_rewrite for Apache (optional, for routing purposes)
+# Enable Apache rewrite module
 RUN a2enmod rewrite
 
-# Copy custom php.ini configuration if needed (optional)
-# COPY config/php.ini /usr/local/etc/php/
-
-# Set the working directory
+# Set working directory
 WORKDIR /var/www/html
 
-# Copy the current directory contents into the container at /var/www/html
+# Copy project files
 COPY . .
 
-# Expose port 80 (default Apache port)
+# Expose Apache port
 EXPOSE 80
